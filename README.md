@@ -83,7 +83,7 @@ python scripts/run_eval.py --out reports/eval_results.json
 Generate the one-page report:
 
 ```powershell
-python scripts/generate_report.py --results reports/eval_results.json --pdf reports/evaluation_report.pdf --md reports/evaluation_report.md
+python scripts/generate_report.py --results reports/eval_results.json --pdf reports/evaluation_report.pdf
 ```
 
 The eval suite covers:
@@ -127,4 +127,3 @@ Current Hugging Face Spaces docs list a small Nvidia T4 Space at about `$0.40/ho
 - Store traces in OpenTelemetry or Langfuse rather than JSONL
 - Add model-specific guardrail tuning and red-team regression tests
 - Run latency tests across CPU, T4, A10G, and serverless inference providers
-
