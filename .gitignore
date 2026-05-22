@@ -10,9 +10,10 @@ dist/
 build/
 *.egg-info/
 data/traces.jsonl
+server.out.log
+server.err.log
 reports/*.png
 reports/*.json
 reports/*.pdf
 reports/*.html
 model_cache/
-
