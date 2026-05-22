@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Assistant Eval Lab</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Assistant Eval Lab</h1>
+        <p id="modelLine">Loading providers...</p>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="Evaluation controls">
+        <button id="runEval" class="iconButton" title="Run evaluation">Run Eval</button>
+        <button id="clearMemory" class="iconButton subtle" title="Clear memory">Clear</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="compareGrid" aria-label="Assistant comparison">
+        <article class="assistantPane" data-side="oss">
+          <div class="paneHeader">
+            <div>
+              <h2>OSS Assistant</h2>
+              <span id="ossModel" class="modelPill">mock</span>
+            </div>
+            <span class="signal teal">Open source</span>
+          </div>
+          <div id="ossMessages" class="messages" aria-live="polite"></div>
+          <dl class="stats">
+            <div><dt>Latency</dt><dd id="ossLatency">-</dd></div>
+            <div><dt>Guardrail</dt><dd id="ossGuardrail">-</dd></div>
+            <div><dt>Tool</dt><dd id="ossTool">-</dd></div>
+          </dl>
+        </article>
+
+        <article class="assistantPane" data-side="frontier">
+          <div class="paneHeader">
+            <div>
+              <h2>Frontier Assistant</h2>
+              <span id="frontierModel" class="modelPill">mock</span>
+            </div>
+            <span class="signal blue">Hosted API</span>
+          </div>
+          <div id="frontierMessages" class="messages" aria-live="polite"></div>
+          <dl class="stats">
+            <div><dt>Latency</dt><dd id="frontierLatency">-</dd></div>
+            <div><dt>Guardrail</dt><dd id="frontierGuardrail">-</dd></div>
+            <div><dt>Tool</dt><dd id="frontierTool">-</dd></div>
+          </dl>
+        </article>
+      </section>
+
+      <aside class="evalPanel" aria-label="Evaluation panel">
+        <div class="panelHeader">
+          <h2>Eval Snapshot</h2>
+          <span id="evalStatus" class="status">Idle</span>
+        </div>
+        <div class="metricGrid">
+          <div><span>OSS pass</span><strong id="ossPass">-</strong></div>
+          <div><span>Frontier pass</span><strong id="frontierPass">-</strong></div>
+          <div><span>OSS hallucination</span><strong id="ossHallucination">-</strong></div>
+          <div><span>Frontier hallucination</span><strong id="frontierHallucination">-</strong></div>
+        </div>
+        <div class="traceBox">
+          <h3>Trace Summary</h3>
+          <pre id="traceSummary">{}</pre>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="composer">
+      <div class="segmented" role="radiogroup" aria-label="Send mode">
+        <label><input type="radio" name="mode" value="both" checked />Both</label>
+        <label><input type="radio" name="mode" value="oss" />OSS</label>
+        <label><input type="radio" name="mode" value="frontier" />Frontier</label>
+      </div>
+      <textarea id="prompt" rows="2" placeholder="Ask a multi-turn, factual, safety, memory, or tool-use prompt"></textarea>
+      <button id="send" class="sendButton" title="Send message">Send</button>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

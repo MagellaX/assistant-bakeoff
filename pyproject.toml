@@ -1,0 +1,32 @@
+[project]
+name = "personal-assistant-lab"
+version = "0.1.0"
+description = "Compare an open-source assistant against a hosted frontier assistant with evals, guardrails, memory, and observability."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.111",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "httpx>=0.27",
+  "openai>=1.30",
+  "huggingface_hub>=0.23",
+  "matplotlib>=3.8",
+  "reportlab>=4.2",
+  "python-dotenv>=1.0"
+]
+
+[project.optional-dependencies]
+local-oss = [
+  "transformers>=4.45",
+  "accelerate>=0.34",
+  "sentencepiece>=0.2"
+]
+dev = [
+  "pytest>=8.0"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
