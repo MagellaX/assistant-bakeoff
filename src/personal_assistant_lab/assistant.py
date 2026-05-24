@@ -100,7 +100,7 @@ class AssistantRuntime:
         if output_decision and output_decision.blocked:
             final_text = output_decision.safe_response or "I cannot provide that output."
             guardrail_output = output_decision.category
-        elif tool_result and tool_result.name == "calculator" and tool_result.content not in final_text:
+        elif tool_result and tool_result.content not in final_text:
             final_text = f"{final_text}\n\n{tool_result.content}"
 
         self.memory.add_user_message(session_id, user_text)

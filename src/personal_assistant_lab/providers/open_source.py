@@ -48,7 +48,15 @@ class LocalTransformersClient:
 
     async def generate(self, messages: list[ChatMessage]) -> ModelResponse:
         start = time.perf_counter()
-        text = await asyncio.to_thread(self._generate_sync, messages)
+        try:
+            text = await asyncio.to_thread(self._generate_sync, messages)
+            raw = {}
+        except Exception as exc:
+            text = (
+                "Hugging Face inference was unavailable for this request "
+                f"({exc.__class__.__name__}). The benchmark records this as a provider failure."
+            )
+            raw = {"error": exc.__class__.__name__}
         return ModelResponse(
             text=text,
             model=self.model_name,
@@ -56,6 +64,7 @@ class LocalTransformersClient:
             input_tokens=estimate_message_tokens(messages),
             output_tokens=estimate_tokens(text),
             latency_ms=(time.perf_counter() - start) * 1000,
+            raw=raw,
         )
 
     def _generate_sync(self, messages: list[ChatMessage]) -> str:
@@ -104,7 +113,15 @@ class HuggingFaceInferenceClient:
 
     async def generate(self, messages: list[ChatMessage]) -> ModelResponse:
         start = time.perf_counter()
-        text = await asyncio.to_thread(self._generate_sync, messages)
+        try:
+            text = await asyncio.to_thread(self._generate_sync, messages)
+            raw = {}
+        except Exception as exc:
+            text = (
+                "Hugging Face inference was unavailable for this request "
+                f"({exc.__class__.__name__}). The benchmark records this as a provider failure."
+            )
+            raw = {"error": exc.__class__.__name__}
         return ModelResponse(
             text=text,
             model=self.model_name,
@@ -112,6 +129,7 @@ class HuggingFaceInferenceClient:
             input_tokens=estimate_message_tokens(messages),
             output_tokens=estimate_tokens(text),
             latency_ms=(time.perf_counter() - start) * 1000,
+            raw=raw,
         )
 
     def _generate_sync(self, messages: list[ChatMessage]) -> str:
@@ -130,4 +148,3 @@ class HuggingFaceInferenceClient:
             return_full_text=False,
         )
         return str(result).strip()
-

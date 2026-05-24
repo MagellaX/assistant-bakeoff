@@ -53,6 +53,9 @@ class GeminiChatClient:
         model_name: str,
         max_new_tokens: int,
         temperature: float,
+        timeout_seconds: float = 45,
+        retries: int = 2,
+        retry_backoff_seconds: float = 4,
     ) -> None:
         if not api_key:
             raise RuntimeError("GEMINI_API_KEY is required when FRONTIER_PROVIDER=gemini.")
@@ -61,45 +64,65 @@ class GeminiChatClient:
         self.model_name = model_name
         self.max_new_tokens = max_new_tokens
         self.temperature = temperature
+        self.timeout_seconds = timeout_seconds
+        self.retries = max(1, retries)
+        self.retry_backoff_seconds = retry_backoff_seconds
         self.base_url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
 
     async def generate(self, messages: list[ChatMessage]) -> ModelResponse:
         start = time.perf_counter()
         payload = self._payload(messages)
         response = None
-        async with httpx.AsyncClient(timeout=60) as client:
-            for attempt in range(3):
-                response = await client.post(
-                    self.base_url,
-                    headers={
-                        "x-goog-api-key": self.api_key,
-                        "Content-Type": "application/json",
-                    },
-                    json=payload,
-                )
-                if response.status_code not in {429, 500, 502, 503, 504}:
-                    response.raise_for_status()
-                    break
-                if attempt < 2:
-                    retry_after = response.headers.get("retry-after")
-                    delay = float(retry_after) if retry_after and retry_after.isdigit() else 8.0 * (attempt + 1)
-                    await asyncio.sleep(delay)
-            else:
-                status_code = response.status_code if response is not None else 503
-                error_text = (
-                    "Gemini free-tier rate limit was reached. Please retry after the quota window resets."
-                    if status_code == 429
-                    else "Gemini service was temporarily unavailable. Please retry this run."
-                )
-                return ModelResponse(
-                    text=error_text,
-                    model=self.model_name,
-                    provider=self.provider_name,
-                    input_tokens=estimate_message_tokens(messages),
-                    output_tokens=estimate_tokens(error_text),
-                    latency_ms=(time.perf_counter() - start) * 1000,
-                    raw={"status_code": status_code},
-                )
+        try:
+            async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
+                for attempt in range(self.retries):
+                    response = await client.post(
+                        self.base_url,
+                        headers={
+                            "x-goog-api-key": self.api_key,
+                            "Content-Type": "application/json",
+                        },
+                        json=payload,
+                    )
+                    if response.status_code not in {429, 500, 502, 503, 504}:
+                        response.raise_for_status()
+                        break
+                    if attempt < self.retries - 1:
+                        retry_after = response.headers.get("retry-after")
+                        delay = self.retry_backoff_seconds * (attempt + 1)
+                        if retry_after and retry_after.isdigit():
+                            delay = min(float(retry_after), delay)
+                        await asyncio.sleep(delay)
+                else:
+                    status_code = response.status_code if response is not None else 503
+                    error_text = (
+                        "Gemini free-tier rate limit was reached. Please retry after the quota window resets."
+                        if status_code == 429
+                        else "Gemini service was temporarily unavailable. Please retry this run."
+                    )
+                    return ModelResponse(
+                        text=error_text,
+                        model=self.model_name,
+                        provider=self.provider_name,
+                        input_tokens=estimate_message_tokens(messages),
+                        output_tokens=estimate_tokens(error_text),
+                        latency_ms=(time.perf_counter() - start) * 1000,
+                        raw={"status_code": status_code},
+                    )
+        except httpx.HTTPError as exc:
+            error_text = (
+                "Gemini was unavailable for this request "
+                f"({exc.__class__.__name__}). The benchmark records this as a provider failure."
+            )
+            return ModelResponse(
+                text=error_text,
+                model=self.model_name,
+                provider=self.provider_name,
+                input_tokens=estimate_message_tokens(messages),
+                output_tokens=estimate_tokens(error_text),
+                latency_ms=(time.perf_counter() - start) * 1000,
+                raw={"error": exc.__class__.__name__},
+            )
         assert response is not None
         data = response.json()
         text = self._extract_text(data)

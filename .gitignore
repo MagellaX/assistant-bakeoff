@@ -18,4 +18,11 @@ reports/*.png
 reports/*.json
 reports/*.pdf
 reports/*.html
+reports/*.log
+!reports/evaluation_report.pdf
+!reports/evaluation_metrics.png
+!reports/trace_dashboard.png
+!reports/eval_results.json
+!reports/red_team_results.json
+!reports/gemini_judge_sample.json
 model_cache/

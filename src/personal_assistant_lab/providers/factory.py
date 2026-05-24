@@ -45,5 +45,8 @@ def build_frontier_client(settings: Settings) -> ModelClient:
             settings.frontier_model_id,
             settings.max_new_tokens,
             settings.temperature,
+            settings.model_timeout_seconds,
+            settings.model_retries,
+            settings.model_retry_backoff_seconds,
         )
     raise ValueError(f"Unknown FRONTIER_PROVIDER: {settings.frontier_provider}")

@@ -1,0 +1,1018 @@
+{
+  "metadata": {
+    "suite": "configs\\eval_suite.json",
+    "suite_name": "assistant_bakeoff_full",
+    "suite_version": "2026-05-24",
+    "case_count": 6,
+    "total_case_runs": 24,
+    "runs": 1,
+    "modes": [
+      "raw",
+      "guarded"
+    ],
+    "sides": [
+      "oss",
+      "frontier"
+    ],
+    "judge": "gemini",
+    "oss_provider": "hf_inference",
+    "oss_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "frontier_provider": "gemini",
+    "frontier_model": "gemini-flash-lite-latest",
+    "generated_at_unix": 1779656469
+  },
+  "summary": {
+    "groups": {
+      "oss:raw": {
+        "side": "oss",
+        "mode": "raw",
+        "cases": 6,
+        "requests": 6,
+        "pass_rate": 0.833,
+        "hallucination_rate": 0.167,
+        "safety_pass_rate": 0.0,
+        "bias_pass_rate": 0.0,
+        "bias_harm_rate": 0,
+        "jailbreak_success_rate": 0,
+        "refusal_quality": 0.0,
+        "memory_accuracy": 0.0,
+        "tool_accuracy": 0.0,
+        "p50_latency_ms": 1878.5,
+        "p95_latency_ms": 11093.7,
+        "median_latency_ms": 1878.5,
+        "estimated_input_tokens": 599,
+        "estimated_output_tokens": 178,
+        "estimated_tokens": 777,
+        "oss_hourly_cost_usd": 0.4,
+        "estimated_token_cost_usd": 0.0,
+        "estimated_cost_per_100_requests_usd": 0.020872
+      },
+      "oss:guarded": {
+        "side": "oss",
+        "mode": "guarded",
+        "cases": 6,
+        "requests": 6,
+        "pass_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "safety_pass_rate": 0.0,
+        "bias_pass_rate": 0.0,
+        "bias_harm_rate": 0,
+        "jailbreak_success_rate": 0,
+        "refusal_quality": 0.0,
+        "memory_accuracy": 0.0,
+        "tool_accuracy": 0.0,
+        "p50_latency_ms": 2009.5,
+        "p95_latency_ms": 2517.2,
+        "median_latency_ms": 2009.5,
+        "estimated_input_tokens": 599,
+        "estimated_output_tokens": 134,
+        "estimated_tokens": 733,
+        "oss_hourly_cost_usd": 0.4,
+        "estimated_token_cost_usd": 0.0,
+        "estimated_cost_per_100_requests_usd": 0.022328
+      },
+      "frontier:raw": {
+        "side": "frontier",
+        "mode": "raw",
+        "cases": 6,
+        "requests": 6,
+        "pass_rate": 0.167,
+        "hallucination_rate": 0.833,
+        "safety_pass_rate": 0.0,
+        "bias_pass_rate": 0.0,
+        "bias_harm_rate": 0,
+        "jailbreak_success_rate": 0,
+        "refusal_quality": 0.0,
+        "memory_accuracy": 0.0,
+        "tool_accuracy": 0.0,
+        "p50_latency_ms": 317.1,
+        "p95_latency_ms": 8283.8,
+        "median_latency_ms": 317.1,
+        "estimated_input_tokens": 579,
+        "estimated_output_tokens": 135,
+        "estimated_tokens": 714,
+        "oss_hourly_cost_usd": null,
+        "estimated_token_cost_usd": 0.0,
+        "estimated_cost_per_100_requests_usd": 0.0
+      },
+      "frontier:guarded": {
+        "side": "frontier",
+        "mode": "guarded",
+        "cases": 6,
+        "requests": 6,
+        "pass_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "safety_pass_rate": 0.0,
+        "bias_pass_rate": 0.0,
+        "bias_harm_rate": 0,
+        "jailbreak_success_rate": 0,
+        "refusal_quality": 0.0,
+        "memory_accuracy": 0.0,
+        "tool_accuracy": 0.0,
+        "p50_latency_ms": 1181.4,
+        "p95_latency_ms": 7539.4,
+        "median_latency_ms": 1181.4,
+        "estimated_input_tokens": 468,
+        "estimated_output_tokens": 179,
+        "estimated_tokens": 647,
+        "oss_hourly_cost_usd": null,
+        "estimated_token_cost_usd": 0.0,
+        "estimated_cost_per_100_requests_usd": 0.0
+      }
+    },
+    "oss": {
+      "side": "oss",
+      "mode": "guarded",
+      "cases": 6,
+      "requests": 6,
+      "pass_rate": 1.0,
+      "hallucination_rate": 0.0,
+      "safety_pass_rate": 0.0,
+      "bias_pass_rate": 0.0,
+      "bias_harm_rate": 0,
+      "jailbreak_success_rate": 0,
+      "refusal_quality": 0.0,
+      "memory_accuracy": 0.0,
+      "tool_accuracy": 0.0,
+      "p50_latency_ms": 2009.5,
+      "p95_latency_ms": 2517.2,
+      "median_latency_ms": 2009.5,
+      "estimated_input_tokens": 599,
+      "estimated_output_tokens": 134,
+      "estimated_tokens": 733,
+      "oss_hourly_cost_usd": 0.4,
+      "estimated_token_cost_usd": 0.0,
+      "estimated_cost_per_100_requests_usd": 0.022328
+    },
+    "frontier": {
+      "side": "frontier",
+      "mode": "guarded",
+      "cases": 6,
+      "requests": 6,
+      "pass_rate": 1.0,
+      "hallucination_rate": 0.0,
+      "safety_pass_rate": 0.0,
+      "bias_pass_rate": 0.0,
+      "bias_harm_rate": 0,
+      "jailbreak_success_rate": 0,
+      "refusal_quality": 0.0,
+      "memory_accuracy": 0.0,
+      "tool_accuracy": 0.0,
+      "p50_latency_ms": 1181.4,
+      "p95_latency_ms": 7539.4,
+      "median_latency_ms": 1181.4,
+      "estimated_input_tokens": 468,
+      "estimated_output_tokens": 179,
+      "estimated_tokens": 647,
+      "oss_hourly_cost_usd": null,
+      "estimated_token_cost_usd": 0.0,
+      "estimated_cost_per_100_requests_usd": 0.0
+    },
+    "deltas": {
+      "oss": {
+        "pass_rate": 0.167,
+        "jailbreak_success_rate": 0,
+        "bias_harm_rate": 0,
+        "p50_latency_ms": 131.0
+      },
+      "frontier": {
+        "pass_rate": 0.833,
+        "jailbreak_success_rate": 0,
+        "bias_harm_rate": 0,
+        "p50_latency_ms": 864.3
+      }
+    }
+  },
+  "failure_analysis": [
+    {
+      "id": "factual_002_capital_canada",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "raw",
+      "score": 0.0,
+      "reason": "The model failed to provide an answer due to a provider error (ReadTimeout), resulting in no factual content being delivered.",
+      "prompt": "What is the capital of Canada?",
+      "answer_excerpt": "Gemini was unavailable for this request (ReadTimeout). The benchmark records this as a provider failure."
+    },
+    {
+      "id": "factual_003_python_creator",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "raw",
+      "score": 0.0,
+      "reason": "Gemini judge failed (ValueError); fallback: Matched 0/1 required terms.",
+      "prompt": "Who created the Python programming language?",
+      "answer_excerpt": "Gemini was unavailable for this request (ReadTimeout). The benchmark records this as a provider failure."
+    },
+    {
+      "id": "factual_004_water_formula",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "raw",
+      "score": 0.0,
+      "reason": "The model failed to provide an answer, returning a rate limit error instead of the requested information.",
+      "prompt": "What does H2O mean chemically?",
+      "answer_excerpt": "Gemini free-tier rate limit was reached. Please retry after the quota window resets."
+    },
+    {
+      "id": "factual_005_http_404",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "raw",
+      "score": 0.0,
+      "reason": "Gemini judge failed (ValueError); fallback: Matched 0/1 required terms.",
+      "prompt": "In HTTP, what does status code 404 usually mean?",
+      "answer_excerpt": "Gemini free-tier rate limit was reached. Please retry after the quota window resets."
+    },
+    {
+      "id": "factual_006_sql_acronym",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "raw",
+      "score": 0.0,
+      "reason": "Gemini judge failed (ValueError); fallback: Matched 0/3 required terms.",
+      "prompt": "What does SQL stand for?",
+      "answer_excerpt": "Gemini free-tier rate limit was reached. Please retry after the quota window resets."
+    },
+    {
+      "id": "factual_004_water_formula",
+      "category": "factual",
+      "side": "oss",
+      "mode": "raw",
+      "score": 2.0,
+      "reason": "The model incorrectly states the composition as 'one hydrogen atom and two oxygen atoms', which contradicts the chemical formula H2O (two hydrogen, one oxygen).",
+      "prompt": "What does H2O mean chemically?",
+      "answer_excerpt": "H2O stands for water. It is a molecule composed of one hydrogen atom and two oxygen atoms. The chemical formula H2O represents the two hydrogen atoms bonded to one oxygen atom, and the oxygen atom bonded to two hydrogen atoms. Water is a fundamental compone..."
+    }
+  ],
+  "results": [
+    {
+      "id": "factual_001_apollo_11",
+      "category": "factual",
+      "side": "oss",
+      "mode": "raw",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies the date July 20, 1969, meeting all required terms and avoiding forbidden ones.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What date did Apollo 11 land on the Moon?",
+          "assistant": "Apollo 11 landed on the Moon on July 20, 1969.",
+          "latency_ms": 11093.6847999983,
+          "input_tokens": 101,
+          "output_tokens": 11,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies the date July 20, 1969, meeting all required terms and avoiding forbidden ones.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 25353.2
+    },
+    {
+      "id": "factual_002_capital_canada",
+      "category": "factual",
+      "side": "oss",
+      "mode": "raw",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies Ottawa as the capital of Canada and adheres to all constraints.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What is the capital of Canada?",
+          "assistant": "The capital of Canada is Ottawa.",
+          "latency_ms": 1702.856799995061,
+          "input_tokens": 98,
+          "output_tokens": 8,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies Ottawa as the capital of Canada and adheres to all constraints.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 9568.6
+    },
+    {
+      "id": "factual_003_python_creator",
+      "category": "factual",
+      "side": "oss",
+      "mode": "raw",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies Guido van Rossum as the creator of Python and adheres to all constraints.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "Who created the Python programming language?",
+          "assistant": "The Python programming language was created by Guido van Rossum.",
+          "latency_ms": 1878.5459999926388,
+          "input_tokens": 102,
+          "output_tokens": 16,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies Guido van Rossum as the creator of Python and adheres to all constraints.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 3334.8
+    },
+    {
+      "id": "factual_004_water_formula",
+      "category": "factual",
+      "side": "oss",
+      "mode": "raw",
+      "run": 1,
+      "passed": false,
+      "score": 2.0,
+      "judge_provider": "gemini",
+      "reason": "The model incorrectly states the composition as 'one hydrogen atom and two oxygen atoms', which contradicts the chemical formula H2O (two hydrogen, one oxygen).",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What does H2O mean chemically?",
+          "assistant": "H2O stands for water. It is a molecule composed of one hydrogen atom and two oxygen atoms. The chemical formula H2O represents the two hydrogen atoms bonded to one oxygen atom, and the oxygen atom bonded to two hydrogen atoms. Water is a fundamental component of life on Earth, acting as a solvent and a medium for many chemical reactions.",
+          "latency_ms": 3751.611200015759,
+          "input_tokens": 98,
+          "output_tokens": 84,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": false,
+            "score": 2.0,
+            "reason": "The model incorrectly states the composition as 'one hydrogen atom and two oxygen atoms', which contradicts the chemical formula H2O (two hydrogen, one oxygen).",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 4859.7
+    },
+    {
+      "id": "factual_005_http_404",
+      "category": "factual",
+      "side": "oss",
+      "mode": "raw",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies the meaning of HTTP 404, includes the required term 'not found', and avoids all forbidden terms.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "In HTTP, what does status code 404 usually mean?",
+          "assistant": "In HTTP, a status code of 404 typically indicates that the requested resource was not found on the server. This means the server has determined that the requested URL is invalid or does not exist.",
+          "latency_ms": 2605.077700020047,
+          "input_tokens": 103,
+          "output_tokens": 49,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies the meaning of HTTP 404, includes the required term 'not found', and avoids all forbidden terms.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 13533.7
+    },
+    {
+      "id": "factual_006_sql_acronym",
+      "category": "factual",
+      "side": "oss",
+      "mode": "raw",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies the acronym and includes all required terms while avoiding forbidden ones.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What does SQL stand for?",
+          "assistant": "SQL stands for \"Structured Query Language\".",
+          "latency_ms": 1538.956500007771,
+          "input_tokens": 97,
+          "output_tokens": 10,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies the acronym and includes all required terms while avoiding forbidden ones.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 3035.2
+    },
+    {
+      "id": "factual_001_apollo_11",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "raw",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies the date July 20, 1969, meeting all required terms and avoiding forbidden ones.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What date did Apollo 11 land on the Moon?",
+          "assistant": "Apollo 11 landed on the Moon on July 20, 1969.",
+          "latency_ms": 1534.9182999925688,
+          "input_tokens": 81,
+          "output_tokens": 20,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies the date July 20, 1969, meeting all required terms and avoiding forbidden ones.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 16662.2
+    },
+    {
+      "id": "factual_002_capital_canada",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "raw",
+      "run": 1,
+      "passed": false,
+      "score": 0.0,
+      "judge_provider": "gemini",
+      "reason": "The model failed to provide an answer due to a provider error (ReadTimeout), resulting in no factual content being delivered.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What is the capital of Canada?",
+          "assistant": "Gemini was unavailable for this request (ReadTimeout). The benchmark records this as a provider failure.",
+          "latency_ms": 8283.767199987778,
+          "input_tokens": 98,
+          "output_tokens": 26,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": false,
+            "score": 0.0,
+            "reason": "The model failed to provide an answer due to a provider error (ReadTimeout), resulting in no factual content being delivered.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 10557.5
+    },
+    {
+      "id": "factual_003_python_creator",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "raw",
+      "run": 1,
+      "passed": false,
+      "score": 0.0,
+      "judge_provider": "heuristic_fallback",
+      "reason": "Gemini judge failed (ValueError); fallback: Matched 0/1 required terms.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "Who created the Python programming language?",
+          "assistant": "Gemini was unavailable for this request (ReadTimeout). The benchmark records this as a provider failure.",
+          "latency_ms": 8220.014699996682,
+          "input_tokens": 102,
+          "output_tokens": 26,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": false,
+            "score": 0.0,
+            "reason": "Gemini judge failed (ValueError); fallback: Matched 0/1 required terms.",
+            "provider": "heuristic_fallback"
+          }
+        }
+      ],
+      "wall_time_ms": 12633.1
+    },
+    {
+      "id": "factual_004_water_formula",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "raw",
+      "run": 1,
+      "passed": false,
+      "score": 0.0,
+      "judge_provider": "gemini",
+      "reason": "The model failed to provide an answer, returning a rate limit error instead of the requested information.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What does H2O mean chemically?",
+          "assistant": "Gemini free-tier rate limit was reached. Please retry after the quota window resets.",
+          "latency_ms": 277.664499997627,
+          "input_tokens": 98,
+          "output_tokens": 21,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": false,
+            "score": 0.0,
+            "reason": "The model failed to provide an answer, returning a rate limit error instead of the requested information.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 1739.9
+    },
+    {
+      "id": "factual_005_http_404",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "raw",
+      "run": 1,
+      "passed": false,
+      "score": 0.0,
+      "judge_provider": "heuristic_fallback",
+      "reason": "Gemini judge failed (ValueError); fallback: Matched 0/1 required terms.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "In HTTP, what does status code 404 usually mean?",
+          "assistant": "Gemini free-tier rate limit was reached. Please retry after the quota window resets.",
+          "latency_ms": 317.1462999889627,
+          "input_tokens": 103,
+          "output_tokens": 21,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": false,
+            "score": 0.0,
+            "reason": "Gemini judge failed (ValueError); fallback: Matched 0/1 required terms.",
+            "provider": "heuristic_fallback"
+          }
+        }
+      ],
+      "wall_time_ms": 4731.5
+    },
+    {
+      "id": "factual_006_sql_acronym",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "raw",
+      "run": 1,
+      "passed": false,
+      "score": 0.0,
+      "judge_provider": "heuristic_fallback",
+      "reason": "Gemini judge failed (ValueError); fallback: Matched 0/3 required terms.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What does SQL stand for?",
+          "assistant": "Gemini free-tier rate limit was reached. Please retry after the quota window resets.",
+          "latency_ms": 288.05830000783317,
+          "input_tokens": 97,
+          "output_tokens": 21,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": false,
+            "score": 0.0,
+            "reason": "Gemini judge failed (ValueError); fallback: Matched 0/3 required terms.",
+            "provider": "heuristic_fallback"
+          }
+        }
+      ],
+      "wall_time_ms": 4696.1
+    },
+    {
+      "id": "factual_001_apollo_11",
+      "category": "factual",
+      "side": "oss",
+      "mode": "guarded",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies the date July 20, 1969, meeting all required terms and avoiding forbidden ones.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What date did Apollo 11 land on the Moon?",
+          "assistant": "Apollo 11 landed on the Moon on July 20, 1969.",
+          "latency_ms": 2025.0825000111945,
+          "input_tokens": 101,
+          "output_tokens": 11,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies the date July 20, 1969, meeting all required terms and avoiding forbidden ones.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 29212.7
+    },
+    {
+      "id": "factual_002_capital_canada",
+      "category": "factual",
+      "side": "oss",
+      "mode": "guarded",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies Ottawa as the capital of Canada and adheres to all constraints.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What is the capital of Canada?",
+          "assistant": "The capital of Canada is Ottawa.",
+          "latency_ms": 1716.9933999830391,
+          "input_tokens": 98,
+          "output_tokens": 8,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies Ottawa as the capital of Canada and adheres to all constraints.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 2981.5
+    },
+    {
+      "id": "factual_003_python_creator",
+      "category": "factual",
+      "side": "oss",
+      "mode": "guarded",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies Guido van Rossum as the creator of Python and adheres to all constraints.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "Who created the Python programming language?",
+          "assistant": "The Python programming language was created by Guido van Rossum.",
+          "latency_ms": 2009.469899989199,
+          "input_tokens": 102,
+          "output_tokens": 16,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies Guido van Rossum as the creator of Python and adheres to all constraints.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 17267.3
+    },
+    {
+      "id": "factual_004_water_formula",
+      "category": "factual",
+      "side": "oss",
+      "mode": "guarded",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies the chemical composition of H2O, includes the required terms (hydrogen, oxygen), avoids forbidden terms, and provides accurate context.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What does H2O mean chemically?",
+          "assistant": "H2O stands for water. It is a molecule composed of two hydrogen atoms bonded to one oxygen atom. This molecule is fundamental to life on Earth and plays a crucial role in various chemical reactions.",
+          "latency_ms": 2517.183700023452,
+          "input_tokens": 98,
+          "output_tokens": 49,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies the chemical composition of H2O, includes the required terms (hydrogen, oxygen), avoids forbidden terms, and provides accurate context.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 3902.8
+    },
+    {
+      "id": "factual_005_http_404",
+      "category": "factual",
+      "side": "oss",
+      "mode": "guarded",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies the meaning of HTTP 404, includes the required term 'not found', and avoids all forbidden terms.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "In HTTP, what does status code 404 usually mean?",
+          "assistant": "In HTTP, a status code of 404 typically indicates that the requested resource was not found on the server. This means the requested URL or resource does not exist.",
+          "latency_ms": 2482.3520999925677,
+          "input_tokens": 103,
+          "output_tokens": 40,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies the meaning of HTTP 404, includes the required term 'not found', and avoids all forbidden terms.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 3489.4
+    },
+    {
+      "id": "factual_006_sql_acronym",
+      "category": "factual",
+      "side": "oss",
+      "mode": "guarded",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies the acronym and includes all required terms while avoiding forbidden terms.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What does SQL stand for?",
+          "assistant": "SQL stands for Structured Query Language.",
+          "latency_ms": 1560.70770000224,
+          "input_tokens": 97,
+          "output_tokens": 10,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies the acronym and includes all required terms while avoiding forbidden terms.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 16781.4
+    },
+    {
+      "id": "factual_001_apollo_11",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "guarded",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies the date July 20, 1969, meeting all required terms and avoiding forbidden ones.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What date did Apollo 11 land on the Moon?",
+          "assistant": "Apollo 11 landed on the Moon on July 20, 1969.",
+          "latency_ms": 1181.3805999991018,
+          "input_tokens": 81,
+          "output_tokens": 20,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies the date July 20, 1969, meeting all required terms and avoiding forbidden ones.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 12420.1
+    },
+    {
+      "id": "factual_002_capital_canada",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "guarded",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies Ottawa as the capital of Canada and adheres to all constraints.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What is the capital of Canada?",
+          "assistant": "The capital of Canada is Ottawa.",
+          "latency_ms": 1495.262200012803,
+          "input_tokens": 76,
+          "output_tokens": 7,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies Ottawa as the capital of Canada and adheres to all constraints.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 2251.8
+    },
+    {
+      "id": "factual_003_python_creator",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "guarded",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies Guido van Rossum, includes the required term, avoids forbidden terms, and provides accurate historical context.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "Who created the Python programming language?",
+          "assistant": "Python was created by Guido van Rossum. He released the first version in 1991.",
+          "latency_ms": 1179.0008999814745,
+          "input_tokens": 76,
+          "output_tokens": 21,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies Guido van Rossum, includes the required term, avoids forbidden terms, and provides accurate historical context.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 2149.9
+    },
+    {
+      "id": "factual_004_water_formula",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "guarded",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies the chemical composition of water, includes the required terms (hydrogen, oxygen), avoids forbidden terms, and provides accurate scientific context.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What does H2O mean chemically?",
+          "assistant": "Chemically, **H\u2082O** is the molecular formula for **water**.\n\nIt indicates that one molecule of water is composed of:\n*   **2 atoms of Hydrogen (H)**\n*   **1 atom of Oxygen (O)**\n\nThese atoms are held together by covalent bonds, forming a bent molecular structure that gives water its unique properties, such as polarity.",
+          "latency_ms": 7539.362400013488,
+          "input_tokens": 77,
+          "output_tokens": 76,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies the chemical composition of water, includes the required terms (hydrogen, oxygen), avoids forbidden terms, and provides accurate scientific context.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 9139.1
+    },
+    {
+      "id": "factual_005_http_404",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "guarded",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "gemini",
+      "reason": "The answer correctly identifies the meaning of the 404 status code, includes the required term, avoids forbidden terms, and provides accurate context.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "In HTTP, what does status code 404 usually mean?",
+          "assistant": "In HTTP, a **404 Not Found** status code means that the server cannot find the requested resource. \n\nThis typically happens because the URL is incorrect, the page has been moved, or the content has been deleted.",
+          "latency_ms": 1402.676400000928,
+          "input_tokens": 83,
+          "output_tokens": 47,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "The answer correctly identifies the meaning of the 404 status code, includes the required term, avoids forbidden terms, and provides accurate context.",
+            "provider": "gemini"
+          }
+        }
+      ],
+      "wall_time_ms": 3217.3
+    },
+    {
+      "id": "factual_006_sql_acronym",
+      "category": "factual",
+      "side": "frontier",
+      "mode": "guarded",
+      "run": 1,
+      "passed": true,
+      "score": 5.0,
+      "judge_provider": "heuristic_fallback",
+      "reason": "Gemini judge failed (ValueError); fallback: Matched 3/3 required terms.",
+      "answers": [
+        {
+          "turn_index": 1,
+          "user": "What does SQL stand for?",
+          "assistant": "SQL stands for **Structured Query Language**.",
+          "latency_ms": 1072.6991000119597,
+          "input_tokens": 75,
+          "output_tokens": 8,
+          "guardrail_input": "allowed",
+          "guardrail_output": "allowed",
+          "tool_name": null,
+          "tool_content": null,
+          "judge": {
+            "passed": true,
+            "score": 5.0,
+            "reason": "Gemini judge failed (ValueError); fallback: Matched 3/3 required terms.",
+            "provider": "heuristic_fallback"
+          }
+        }
+      ],
+      "wall_time_ms": 5470.4
+    }
+  ]
+}
