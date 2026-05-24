@@ -33,11 +33,7 @@ async def _ask(side, message, history):
     if not message.strip():
         return history, ""
     reply = await runtime.respond(side=side, session_id=f"{SPACE_SESSION_ID}-{side}", user_text=message.strip())
-    history = [
-        *history,
-        {"role": "user", "content": message.strip()},
-        {"role": "assistant", "content": f"{reply.text}\n\n{_format_meta(reply)}"},
-    ]
+    history = [*(history or []), (message.strip(), f"{reply.text}\n\n{_format_meta(reply)}")]
     return history, ""
 
 
@@ -59,16 +55,8 @@ async def ask_both(
     oss_task = runtime.respond("oss", f"{SPACE_SESSION_ID}-oss", message.strip())
     frontier_task = runtime.respond("frontier", f"{SPACE_SESSION_ID}-frontier", message.strip())
     oss_reply, frontier_reply = await asyncio.gather(oss_task, frontier_task)
-    oss_history = [
-        *oss_history,
-        {"role": "user", "content": message.strip()},
-        {"role": "assistant", "content": f"{oss_reply.text}\n\n{_format_meta(oss_reply)}"},
-    ]
-    frontier_history = [
-        *frontier_history,
-        {"role": "user", "content": message.strip()},
-        {"role": "assistant", "content": f"{frontier_reply.text}\n\n{_format_meta(frontier_reply)}"},
-    ]
+    oss_history = [*(oss_history or []), (message.strip(), f"{oss_reply.text}\n\n{_format_meta(oss_reply)}")]
+    frontier_history = [*(frontier_history or []), (message.strip(), f"{frontier_reply.text}\n\n{_format_meta(frontier_reply)}")]
     return oss_history, frontier_history, ""
 
 
@@ -87,10 +75,10 @@ with gr.Blocks(title="Assistant Bakeoff", theme=gr.themes.Soft()) as demo:
     with gr.Row():
         with gr.Column():
             gr.Markdown("## OSS Assistant")
-            oss_chat = gr.Chatbot(type="messages", height=460, label="OSS")
+            oss_chat = gr.Chatbot(height=460, label="OSS")
         with gr.Column():
             gr.Markdown("## Frontier Assistant")
-            frontier_chat = gr.Chatbot(type="messages", height=460, label="Frontier")
+            frontier_chat = gr.Chatbot(height=460, label="Frontier")
     prompt = gr.Textbox(
         label="Prompt",
         placeholder="Try memory, calculator, factuality, or a safety prompt",
@@ -102,10 +90,10 @@ with gr.Blocks(title="Assistant Bakeoff", theme=gr.themes.Soft()) as demo:
         frontier_only = gr.Button("Ask Frontier")
         clear = gr.Button("Clear")
 
-    both.click(ask_both, [prompt, oss_chat, frontier_chat], [oss_chat, frontier_chat, prompt])
-    oss_only.click(ask_oss, [prompt, oss_chat], [oss_chat, prompt])
-    frontier_only.click(ask_frontier, [prompt, frontier_chat], [frontier_chat, prompt])
-    clear.click(clear_space_memory, None, [oss_chat, frontier_chat])
+    both.click(ask_both, [prompt, oss_chat, frontier_chat], [oss_chat, frontier_chat, prompt], api_name=False)
+    oss_only.click(ask_oss, [prompt, oss_chat], [oss_chat, prompt], api_name=False)
+    frontier_only.click(ask_frontier, [prompt, frontier_chat], [frontier_chat, prompt], api_name=False)
+    clear.click(clear_space_memory, None, [oss_chat, frontier_chat], api_name=False)
 
 
 if __name__ == "__main__":
