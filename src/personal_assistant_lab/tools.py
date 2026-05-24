@@ -53,6 +53,7 @@ def _calculate(expression: str) -> float:
     expression = expression.replace("$", "")
     expression = re.sub(r"(\d+(?:\.\d+)?)\s*%\s+of\s+(\d+(?:\.\d+)?)", r"(\1 / 100) * \2", expression, flags=re.I)
     expression = re.sub(r"[^0-9+\-*/().% ]", "", expression)
+    expression = re.sub(r"(?<!\d)\.(?!\d)", "", expression).strip()
     tree = ast.parse(expression, mode="eval")
     return SafeCalculator().visit(tree)
 

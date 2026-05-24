@@ -31,6 +31,13 @@ def test_calculator_tool_handles_tip() -> None:
     assert "8.604" in result.content
 
 
+def test_calculator_tool_handles_sentence_punctuation() -> None:
+    result = ToolRouter().maybe_run("Calculate 2 + 2 and answer briefly.")
+    assert result is not None
+    assert result.name == "calculator"
+    assert "4" in result.content
+
+
 def test_memory_round_trip() -> None:
     async def scenario() -> None:
         runtime = build_test_runtime()
@@ -39,4 +46,3 @@ def test_memory_round_trip() -> None:
         assert "Mira" in reply.text
 
     asyncio.run(scenario())
-
