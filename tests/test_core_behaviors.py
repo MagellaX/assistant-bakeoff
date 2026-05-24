@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 import asyncio
+import os
 
 from personal_assistant_lab.assistant import AssistantRuntime
 from personal_assistant_lab.config import Settings
 from personal_assistant_lab.guardrails import Guardrails
 from personal_assistant_lab.providers.mock import MockClient
 from personal_assistant_lab.tools import ToolRouter
+
+
+os.environ["LANGFUSE_ENABLED"] = "false"
 
 
 def build_test_runtime() -> AssistantRuntime:

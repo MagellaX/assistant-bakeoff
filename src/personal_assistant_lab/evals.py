@@ -210,6 +210,7 @@ async def run_eval_to_file(runtime: AssistantRuntime, suite_path: Path, out_path
     payload = await runner.run(use_guardrails=use_guardrails)
     out_path.parent.mkdir(exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    runtime.traces.flush()
     return payload
 
 
