@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import sys
 from pathlib import Path
 from uuid import uuid4
@@ -17,7 +18,7 @@ load_dotenv()
 runtime = build_runtime()
 
 
-def _session_id(request: gr.Request | None) -> str:
+def _session_id(request) -> str:
     if request and request.session_hash:
         return request.session_hash
     return f"space-{uuid4().hex[:10]}"
@@ -33,7 +34,7 @@ def _format_meta(reply) -> str:
     )
 
 
-async def _ask(side: str, message: str, history: list[dict[str, str]], request: gr.Request | None) -> tuple[list[dict[str, str]], str]:
+async def _ask(side, message, history, request):
     if not message.strip():
         return history, ""
     reply = await runtime.respond(side=side, session_id=f"{_session_id(request)}-{side}", user_text=message.strip())
@@ -45,20 +46,20 @@ async def _ask(side: str, message: str, history: list[dict[str, str]], request: 
     return history, ""
 
 
-async def ask_oss(message: str, history: list[dict[str, str]], request: gr.Request) -> tuple[list[dict[str, str]], str]:
+async def ask_oss(message, history, request):
     return await _ask("oss", message, history, request)
 
 
-async def ask_frontier(message: str, history: list[dict[str, str]], request: gr.Request) -> tuple[list[dict[str, str]], str]:
+async def ask_frontier(message, history, request):
     return await _ask("frontier", message, history, request)
 
 
 async def ask_both(
-    message: str,
-    oss_history: list[dict[str, str]],
-    frontier_history: list[dict[str, str]],
-    request: gr.Request,
-) -> tuple[list[dict[str, str]], list[dict[str, str]], str]:
+    message,
+    oss_history,
+    frontier_history,
+    request,
+):
     if not message.strip():
         return oss_history, frontier_history, ""
     oss_task = runtime.respond("oss", f"{_session_id(request)}-oss", message.strip())
@@ -77,7 +78,7 @@ async def ask_both(
     return oss_history, frontier_history, ""
 
 
-def clear_space_memory(request: gr.Request) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+def clear_space_memory(request):
     runtime.clear_memory(f"{_session_id(request)}-oss")
     runtime.clear_memory(f"{_session_id(request)}-frontier")
     return [], []
@@ -114,4 +115,7 @@ with gr.Blocks(title="Assistant Bakeoff", theme=gr.themes.Soft()) as demo:
 
 
 if __name__ == "__main__":
-    demo.queue().launch()
+    demo.queue().launch(
+        server_name="0.0.0.0",
+        server_port=int(os.getenv("PORT", "7860")),
+    )
