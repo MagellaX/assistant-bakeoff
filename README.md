@@ -1,3 +1,11 @@
+---
+title: Assistant Bakeoff
+sdk: gradio
+sdk_version: 4.44.0
+app_file: app.py
+pinned: false
+---
+
 # Personal Assistant Evaluation Lab
 
 This repo is a submission-ready implementation for the Founding AI/ML Engineer assignment: two personal assistants with the same interface and capabilities, one backed by an open-source Hugging Face model and one backed by a hosted frontier model.
