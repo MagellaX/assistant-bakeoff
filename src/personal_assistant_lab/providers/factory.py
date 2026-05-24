@@ -3,7 +3,7 @@ from __future__ import annotations
 from personal_assistant_lab.config import Settings
 
 from .base import ModelClient
-from .frontier import OpenAIChatClient
+from .frontier import GeminiChatClient, OpenAIChatClient
 from .mock import MockClient
 from .open_source import HuggingFaceInferenceClient, LocalTransformersClient
 
@@ -39,5 +39,11 @@ def build_frontier_client(settings: Settings) -> ModelClient:
             settings.max_new_tokens,
             settings.temperature,
         )
+    if provider == "gemini":
+        return GeminiChatClient(
+            settings.gemini_api_key,
+            settings.frontier_model_id,
+            settings.max_new_tokens,
+            settings.temperature,
+        )
     raise ValueError(f"Unknown FRONTIER_PROVIDER: {settings.frontier_provider}")
-

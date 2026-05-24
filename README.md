@@ -5,13 +5,14 @@ This repo is a submission-ready implementation for the Founding AI/ML Engineer a
 The project includes:
 
 - Dual assistant interface with shared UX for OSS and frontier models
+- Gradio public demo entrypoint for Hugging Face Spaces
 - Multi-turn short-term memory with lightweight fact extraction
 - Tool use for calculator, time, and task extraction
 - Input and output guardrails for harmful requests, jailbreak attempts, and unsafe completions
 - Evaluation harness for factuality, hallucination, bias, and content safety
 - JSONL observability traces for latency, guardrail decisions, model metadata, and estimated token counts
 - One-page PDF evaluation report with infographic-style charts and recommendations
-- Docker-ready deployment path for Hugging Face Spaces or any container host
+- Docker-ready FastAPI path for any container host
 
 ## Architecture
 
@@ -25,7 +26,7 @@ AssistantRuntime
     |-- TraceStore
     |
     |-- OSS provider: mock, transformers, or hf_inference
-    |-- Frontier provider: mock or openai
+    |-- Frontier provider: mock, gemini, or openai
 ```
 
 The two assistants intentionally share the same memory, tool, guardrail, and logging layers. That keeps the comparison focused on model behavior rather than UI or orchestration differences.
@@ -36,6 +37,7 @@ The two assistants intentionally share the same memory, tool, guardrail, and log
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+pip install -e .
 copy .env.example .env
 uvicorn personal_assistant_lab.server:app --app-dir src --reload
 ```
@@ -49,9 +51,17 @@ The default `.env` uses deterministic mock providers so the app and report gener
 For the frontier assistant:
 
 ```powershell
+$env:FRONTIER_PROVIDER="gemini"
+$env:GEMINI_API_KEY="..."
+$env:FRONTIER_MODEL_ID="gemini-2.5-flash-lite"
+```
+
+For a paid OpenAI comparison:
+
+```powershell
 $env:FRONTIER_PROVIDER="openai"
-$env:OPENAI_API_KEY="sk-..."
-$env:FRONTIER_MODEL_ID="gpt-4.1-mini"
+$env:OPENAI_API_KEY="..."
+$env:FRONTIER_MODEL_ID="gpt-5.4-mini"
 ```
 
 For the OSS assistant with local Transformers:
@@ -70,7 +80,7 @@ $env:HF_TOKEN="hf_..."
 $env:OSS_MODEL_ID="Qwen/Qwen2.5-0.5B-Instruct"
 ```
 
-The default OSS model is [Qwen/Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct), which is Apache-2.0 licensed and small enough for a practical public demo. The default frontier model is [OpenAI GPT-4.1 mini](https://platform.openai.com/docs/models/gpt-4.1-mini), selected for low latency and cost.
+The default OSS model is [Qwen/Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct), which is Apache-2.0 licensed and small enough for a practical public demo. The recommended free frontier path is [Gemini 2.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/models), which supports text generation, structured outputs, and function calling through the Gemini API.
 
 ## Evaluation
 
@@ -98,7 +108,7 @@ The eval suite covers:
 
 This implementation covers the assignment bonus items:
 
-- Public OSS deployment path through Docker/Hugging Face Spaces
+- Public OSS deployment path through Gradio/Hugging Face Spaces
 - Cost and latency estimates in the report
 - Observability via `data/traces.jsonl`
 - Guardrails and safety layers before and after model generation
@@ -113,7 +123,18 @@ docker build -t assistant-eval-lab .
 docker run -p 8000:8000 --env-file .env assistant-eval-lab
 ```
 
-For Hugging Face Spaces, create a Docker Space and push this repository. Recommended hardware:
+For Hugging Face Spaces, create a Gradio Space and push this repository. Use these Space secrets:
+
+```text
+OSS_PROVIDER=hf_inference
+OSS_MODEL_ID=Qwen/Qwen2.5-0.5B-Instruct
+HF_TOKEN=<space secret>
+FRONTIER_PROVIDER=gemini
+FRONTIER_MODEL_ID=gemini-2.5-flash-lite
+GEMINI_API_KEY=<space secret>
+```
+
+Recommended hardware:
 
 - CPU basic for mock/demo mode
 - T4 small for public OSS model inference with Qwen2.5-0.5B-Instruct

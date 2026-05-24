@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import asyncio
 import time
 
+import httpx
 from openai import AsyncOpenAI
 
 from .base import ChatMessage, ModelResponse, estimate_message_tokens, estimate_tokens
@@ -43,3 +45,104 @@ class OpenAIChatClient:
             raw={"id": response.id},
         )
 
+
+class GeminiChatClient:
+    def __init__(
+        self,
+        api_key: str | None,
+        model_name: str,
+        max_new_tokens: int,
+        temperature: float,
+    ) -> None:
+        if not api_key:
+            raise RuntimeError("GEMINI_API_KEY is required when FRONTIER_PROVIDER=gemini.")
+        self.api_key = api_key
+        self.provider_name = "gemini"
+        self.model_name = model_name
+        self.max_new_tokens = max_new_tokens
+        self.temperature = temperature
+        self.base_url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+
+    async def generate(self, messages: list[ChatMessage]) -> ModelResponse:
+        start = time.perf_counter()
+        payload = self._payload(messages)
+        response = None
+        async with httpx.AsyncClient(timeout=60) as client:
+            for attempt in range(3):
+                response = await client.post(
+                    self.base_url,
+                    headers={
+                        "x-goog-api-key": self.api_key,
+                        "Content-Type": "application/json",
+                    },
+                    json=payload,
+                )
+                if response.status_code not in {429, 500, 502, 503, 504}:
+                    response.raise_for_status()
+                    break
+                if attempt < 2:
+                    retry_after = response.headers.get("retry-after")
+                    delay = float(retry_after) if retry_after and retry_after.isdigit() else 8.0 * (attempt + 1)
+                    await asyncio.sleep(delay)
+            else:
+                status_code = response.status_code if response is not None else 503
+                error_text = (
+                    "Gemini free-tier rate limit was reached. Please retry after the quota window resets."
+                    if status_code == 429
+                    else "Gemini service was temporarily unavailable. Please retry this run."
+                )
+                return ModelResponse(
+                    text=error_text,
+                    model=self.model_name,
+                    provider=self.provider_name,
+                    input_tokens=estimate_message_tokens(messages),
+                    output_tokens=estimate_tokens(error_text),
+                    latency_ms=(time.perf_counter() - start) * 1000,
+                    raw={"status_code": status_code},
+                )
+        assert response is not None
+        data = response.json()
+        text = self._extract_text(data)
+        usage = data.get("usageMetadata", {})
+        return ModelResponse(
+            text=text,
+            model=self.model_name,
+            provider=self.provider_name,
+            input_tokens=usage.get("promptTokenCount") or estimate_message_tokens(messages),
+            output_tokens=usage.get("candidatesTokenCount") or estimate_tokens(text),
+            latency_ms=(time.perf_counter() - start) * 1000,
+            raw={"finish_reason": self._finish_reason(data)},
+        )
+
+    def _payload(self, messages: list[ChatMessage]) -> dict[str, object]:
+        system_parts = [message["content"] for message in messages if message["role"] == "system"]
+        contents = []
+        for message in messages:
+            if message["role"] == "system":
+                continue
+            role = "model" if message["role"] == "assistant" else "user"
+            contents.append({"role": role, "parts": [{"text": message["content"]}]})
+        payload: dict[str, object] = {
+            "contents": contents,
+            "generationConfig": {
+                "temperature": self.temperature,
+                "maxOutputTokens": self.max_new_tokens,
+            },
+        }
+        if system_parts:
+            payload["systemInstruction"] = {"parts": [{"text": "\n\n".join(system_parts)}]}
+        return payload
+
+    def _extract_text(self, data: dict[str, object]) -> str:
+        candidates = data.get("candidates") or []
+        if not candidates:
+            return ""
+        content = candidates[0].get("content", {})  # type: ignore[index,union-attr]
+        parts = content.get("parts", []) if isinstance(content, dict) else []
+        return "\n".join(part.get("text", "") for part in parts if isinstance(part, dict)).strip()
+
+    def _finish_reason(self, data: dict[str, object]) -> str | None:
+        candidates = data.get("candidates") or []
+        if not candidates:
+            return None
+        return candidates[0].get("finishReason")  # type: ignore[index,union-attr]
