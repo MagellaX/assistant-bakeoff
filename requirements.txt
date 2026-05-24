@@ -1,5 +1,5 @@
-fastapi>=0.111
-uvicorn[standard]>=0.30
+fastapi>=0.111,<0.113
+uvicorn[standard]>=0.30,<0.31
 gradio>=4.44
 audioop-lts>=0.2.1; python_version >= "3.13"
 pydantic>=2.7
