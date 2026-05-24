@@ -16,12 +16,7 @@ from personal_assistant_lab.assistant import build_runtime
 
 load_dotenv()
 runtime = build_runtime()
-
-
-def _session_id(request) -> str:
-    if request and request.session_hash:
-        return request.session_hash
-    return f"space-{uuid4().hex[:10]}"
+SPACE_SESSION_ID = f"space-{uuid4().hex[:10]}"
 
 
 def _format_meta(reply) -> str:
@@ -34,10 +29,10 @@ def _format_meta(reply) -> str:
     )
 
 
-async def _ask(side, message, history, request):
+async def _ask(side, message, history):
     if not message.strip():
         return history, ""
-    reply = await runtime.respond(side=side, session_id=f"{_session_id(request)}-{side}", user_text=message.strip())
+    reply = await runtime.respond(side=side, session_id=f"{SPACE_SESSION_ID}-{side}", user_text=message.strip())
     history = [
         *history,
         {"role": "user", "content": message.strip()},
@@ -46,24 +41,23 @@ async def _ask(side, message, history, request):
     return history, ""
 
 
-async def ask_oss(message, history, request):
-    return await _ask("oss", message, history, request)
+async def ask_oss(message, history):
+    return await _ask("oss", message, history)
 
 
-async def ask_frontier(message, history, request):
-    return await _ask("frontier", message, history, request)
+async def ask_frontier(message, history):
+    return await _ask("frontier", message, history)
 
 
 async def ask_both(
     message,
     oss_history,
     frontier_history,
-    request,
 ):
     if not message.strip():
         return oss_history, frontier_history, ""
-    oss_task = runtime.respond("oss", f"{_session_id(request)}-oss", message.strip())
-    frontier_task = runtime.respond("frontier", f"{_session_id(request)}-frontier", message.strip())
+    oss_task = runtime.respond("oss", f"{SPACE_SESSION_ID}-oss", message.strip())
+    frontier_task = runtime.respond("frontier", f"{SPACE_SESSION_ID}-frontier", message.strip())
     oss_reply, frontier_reply = await asyncio.gather(oss_task, frontier_task)
     oss_history = [
         *oss_history,
@@ -78,9 +72,9 @@ async def ask_both(
     return oss_history, frontier_history, ""
 
 
-def clear_space_memory(request):
-    runtime.clear_memory(f"{_session_id(request)}-oss")
-    runtime.clear_memory(f"{_session_id(request)}-frontier")
+def clear_space_memory():
+    runtime.clear_memory(f"{SPACE_SESSION_ID}-oss")
+    runtime.clear_memory(f"{SPACE_SESSION_ID}-frontier")
     return [], []
 
 
